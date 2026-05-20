@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENC 1101 – Preparing Your First Full Draft</title>
+<style>
+:root {
+  --navy:       #1a2744;
+  --navy-mid:   #2a3f6f;
+  --gold:       #c8922a;
+  --gold-light: #fdf3e0;
+  --teal:       #1D9E75;
+  --teal-light: #e6f7f1;
+  --coral:      #D85A30;
+  --red-light:  #fdf0f0;
+  --red-mid:    #a33030;
+  --green-light:#eef7e6;
+  --green-mid:  #2e6e1a;
+  --purple-light:#f0effe;
+  --purple-mid: #4a44b0;
+  --blue-light: #eaf2fb;
+  --blue-mid:   #1a5fa5;
+  --gray-light: #f4f4f2;
+  --border:     #dddcd8;
+  --text:       #1e1e1e;
+  --text-muted: #5a5a5a;
+  --font: 'Segoe UI', Arial, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); font-size: 16px; line-height: 1.7; color: var(--text); background: #f7f6f3; }
+.shell { max-width: 820px; margin: 0 auto; background: #fff; min-height: 100vh; }
+
+/* Header */
+.lesson-header { background: var(--navy); color: #fff; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+.lesson-header-left .course-tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8ea8cc; margin-bottom: 2px; }
+.lesson-header-left h1 { font-size: 18px; font-weight: 600; color: #fff; line-height: 1.2; }
+.page-counter { font-size: 12px; color: #8ea8cc; white-space: nowrap; }
+
+/* Progress */
+.progress-wrap { height: 5px; background: #2a3f6f; }
+.progress-fill { height: 100%; background: var(--gold); transition: width 0.4s ease; }
+
+/* Tabs */
+.tab-nav { background: #f0f0ee; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; }
+.tab-btn { padding: 0.6rem 1rem; font-size: 13px; font-family: var(--font); border: none; background: transparent; color: var(--text-muted); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.15s; white-space: nowrap; }
+.tab-btn:hover { background: #e8e8e5; color: var(--text); }
+.tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; background: #fff; }
+
+/* Page content */
+.page-content { padding: 2rem 2.5rem 3rem; display: none; }
+.page-content.active { display: block; }
+.page-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+.page-title { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 0.4rem; }
+.page-intro { font-size: 15px; color: var(--text-muted); margin-bottom: 1.5rem; max-width: 640px; }
+
+/* Typography */
+p { margin-bottom: 1rem; font-size: 15px; }
+p:last-child { margin-bottom: 0; }
+h2 { font-size: 18px; font-weight: 700; color: var(--navy); margin: 1.75rem 0 0.6rem; }
+h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin: 1.25rem 0 0.4rem; }
+hr { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+/* Tags */
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; margin-bottom: 0.5rem; }
+.tag-bad { background: var(--red-light); color: var(--red-mid); border: 1px solid #f0c0c0; }
+.tag-good { background: var(--green-light); color: var(--green-mid); border: 1px solid #c0e0b0; }
+.tag-note { background: var(--purple-light); color: var(--purple-mid); border: 1px solid #c8c0f0; }
+.tag-warn { background: #fff3d4; color: #7a5000; border: 1px solid #f0d080; }
+
+/* Example blocks */
+.example-block { padding: 1rem 1.25rem; margin: 0.5rem 0 1rem; font-size: 14.5px; line-height: 1.8; border-left: 4px solid; border-radius: 0 6px 6px 0; font-family: var(--serif); }
+.example-bad { background: var(--red-light); border-color: #d06060; }
+.example-good { background: var(--green-light); border-color: var(--teal); }
+.annotation { margin-top: 0.6rem; font-size: 12.5px; color: var(--text-muted); font-style: italic; font-family: var(--font); }
+
+/* Callouts */
+.callout { border-radius: 8px; padding: 1.1rem 1.4rem; margin: 1.1rem 0; border: 1px solid; }
+.callout h3 { margin-top: 0; }
+.callout-info { background: var(--blue-light); border-color: #aaccee; }
+.callout-warning { background: #fff3d4; border-color: #e8c060; }
+.callout-gold { background: var(--gold-light); border-color: var(--gold); }
+.callout-success { background: var(--green-light); border-color: #90c870; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 0.75rem 0; }
+.checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; margin-bottom: 0.6rem; }
+.checklist li::before { content: '\2713'; color: var(--teal); font-weight: 800; flex-shrink: 0; margin-top: 2px; font-size: 16px; }
+
+/* Accordion */
+.accordion { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.accordion-btn { width: 100%; text-align: left; background: #f7f6f3; border: none; padding: 0.85rem 1.1rem; font-size: 14.5px; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font); }
+.accordion-btn:hover { background: #eeede9; }
+.accordion-arrow { font-size: 16px; transition: transform 0.25s; color: var(--text-muted); }
+.accordion-btn.open .accordion-arrow { transform: rotate(180deg); }
+.accordion-panel { display: none; padding: 1rem 1.25rem; font-size: 14.5px; border-top: 1px solid var(--border); background: #fff; }
+.accordion-panel.open { display: block; }
+
+/* Comparison grid */
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1rem 0; }
+.compare-box { border-radius: 8px; padding: 1rem 1.1rem; }
+.compare-box h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
+.compare-bad { background: var(--red-light); border: 1px solid #f0c0c0; }
+.compare-bad h4 { color: var(--red-mid); }
+.compare-good { background: var(--green-light); border: 1px solid #c0e0b0; }
+.compare-good h4 { color: var(--green-mid); }
+.compare-box ul { padding-left: 1.1rem; font-size: 14px; }
+.compare-box li { margin-bottom: 0.4rem; }
+
+/* Step rows */
+.step-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; font-size: 14.5px; }
+.step-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+/* Objectives */
+.obj-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0.7rem; font-size: 15px; }
+.obj-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+/* Bottom nav */
+.page-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2.5rem 2rem; border-top: 1px solid var(--border); background: #faf9f7; }
+.nav-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.6rem 1.25rem; font-size: 14px; font-weight: 600; font-family: var(--font); border-radius: 6px; cursor: pointer; border: 1.5px solid var(--navy); background: var(--navy); color: #fff; transition: background 0.15s; }
+.nav-btn:hover { background: var(--navy-mid); }
+.nav-btn.secondary { background: #fff; color: var(--navy); }
+.nav-btn.secondary:hover { background: #f0f0ee; }
+.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.page-indicator { font-size: 13px; color: var(--text-muted); }
+
+/* Footer */
+.lesson-footer { background: var(--navy); color: #8ea8cc; font-size: 12px; text-align: center; padding: 0.875rem 2rem; }
+
+@media (max-width: 600px) {
+  .page-content { padding: 1.25rem 1.25rem 2rem; }
+  .page-nav { padding: 1rem 1.25rem 1.5rem; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .lesson-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="lesson-header">
+  <div class="lesson-header-left">
+    <div class="course-tag">ENC 1101 · Composition I</div>
+    <h1>Preparing Your First Full Draft</h1>
+  </div>
+  <div class="page-counter" id="pageCounter">Page 1 of 6</div>
+</div>
+<div class="progress-wrap"><div class="progress-fill" id="progressFill" style="width:16.6%"></div></div>
+
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="goToPage(0)">Overview</button>
+  <button class="tab-btn" onclick="goToPage(1)">1 · Dropped Quotes</button>
+  <button class="tab-btn" onclick="goToPage(2)">2 · Weak Analysis</button>
+  <button class="tab-btn" onclick="goToPage(3)">3 · Unsupported Claims</button>
+  <button class="tab-btn" onclick="goToPage(4)">4 · Revision vs. Editing</button>
+  <button class="tab-btn" onclick="goToPage(5)">5 · Draft Checklist</button>
+</nav>
+
+<!-- PAGE 0: OVERVIEW -->
+<section class="page-content active" id="page-0">
+  <div class="page-label">Welcome</div>
+  <div class="page-title">Before You Submit Your Draft</div>
+  <p class="page-intro">This lesson walks you through the four most common problems in first drafts and gives you a checklist to use before you submit.</p>
+
+  <div class="callout callout-info">
+    <h3>What this lesson is for</h3>
+    <p>Your first full draft is not expected to be perfect. It is expected to be complete and show genuine effort. This lesson will help you catch the most common problems before your instructor reads your paper, so the feedback you receive can focus on deeper revision rather than surface-level issues you could have fixed yourself.</p>
+  </div>
+
+  <h2>What You Will Review</h2>
+  <div class="obj-item"><div class="obj-dot">1</div><span><strong>Dropped quotations</strong> — evidence that appears without introduction or explanation</span></div>
+  <div class="obj-item"><div class="obj-dot">2</div><span><strong>Weak analysis</strong> — evidence that is present but never connected back to your argument</span></div>
+  <div class="obj-item"><div class="obj-dot">3</div><span><strong>Unsupported claims</strong> — assertions you make without any evidence to back them up</span></div>
+  <div class="obj-item"><div class="obj-dot">4</div><span><strong>Revision vs. editing</strong> — understanding the difference so you work on the right things first</span></div>
+
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <h3>Remember: CER applies here</h3>
+    <p>Everything in this lesson connects back to the CER method you have already practiced. A dropped quotation is missing the C and R. Weak analysis means the R is incomplete. An unsupported claim has C but no E or R. Use CER as your diagnostic tool as you read through each section.</p>
+  </div>
+</section>
+
+<!-- PAGE 1: DROPPED QUOTES -->
+<section class="page-content" id="page-1">
+  <div class="page-label">Section 1 of 5</div>
+  <div class="page-title">Dropped Quotations</div>
+  <p class="page-intro">A dropped quotation is a piece of evidence that appears with no introduction and no explanation. It is one of the most common problems in first drafts.</p>
+
+  <div class="callout callout-warning">
+    <h3>Why it matters</h3>
+    <p>When a quotation appears without a signal phrase, the reader does not know who is speaking or why the source is credible. When it appears without explanation, the reader does not know what conclusion to draw. You are essentially asking the evidence to do all the work for you, and it cannot.</p>
+  </div>
+
+  <h2>Three Patterns to Watch For</h2>
+  <div class="step-row"><div class="step-dot">1</div><div><strong>Opening a paragraph with a quotation.</strong> Your claim, in your own voice, must always come first. A source should never speak before you do.</div></div>
+  <div class="step-row"><div class="step-dot">2</div><div><strong>Stacking quotations with nothing in between.</strong> Two pieces of evidence back to back with no reasoning is two dropped quotations, not one.</div></div>
+  <div class="step-row"><div class="step-dot">3</div><div><strong>Closing a paragraph with a quotation.</strong> Your reasoning must be the last thing the reader sees. A paragraph that ends on a source's words ends on someone else's idea, not yours.</div></div>
+
+  <hr>
+  <span class="tag tag-bad">&#10006; Dropped quotation</span>
+  <div class="example-block example-bad">
+    Social media affects how young women feel about their bodies. "Instagram use has been linked to body dissatisfaction and body surveillance among women in correlational studies" (Tiggemann and Anderberg 2184). This is a real problem in today's society.
+    <div class="annotation">&#9888; No signal phrase introduces the source. "This is a real problem in today's society" is not analysis — it restates the obvious without connecting the evidence to any specific argument.</div>
+  </div>
+
+  <span class="tag tag-good">&#10003; Integrated with CER</span>
+  <div class="example-block example-good">
+    The way Instagram is designed encourages women to measure themselves against images that were never meant to represent reality. Tiggemann and Anderberg note that Instagram use has been consistently linked to body dissatisfaction and self-surveillance among women (2184). This matters because body surveillance — the habit of monitoring your own appearance from an outside perspective — is not a passive response to social media but an active psychological process the platform's design rewards. Every scroll reinforces it.
+    <div class="annotation">&#10003; Signal phrase introduces the source and frames its contribution. The reasoning after the citation explains what the evidence means for the specific argument being made.</div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">Quick fix: the two-sentence test <span class="accordion-arrow">&#9660;</span></button>
+    <div class="accordion-panel">
+      <p>After every piece of evidence in your draft, ask yourself two questions:</p>
+      <ul class="checklist" style="margin-top:0.5rem;">
+        <li>Did I introduce this source before quoting or paraphrasing it?</li>
+        <li>Did I explain what this evidence means for my specific argument?</li>
+      </ul>
+      <p style="margin-top:0.75rem;">If you answered no to either one, you have a dropped quotation. Add a signal phrase before it and at least two sentences of your own analysis after it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2: WEAK ANALYSIS -->
+<section class="page-content" id="page-2">
+  <div class="page-label">Section 2 of 5</div>
+  <div class="page-title">Weak Analysis</div>
+  <p class="page-intro">Weak analysis happens when evidence is present and introduced correctly, but the reasoning never actually connects it to your argument. The "so what?" is missing.</p>
+
+  <div class="callout callout-warning">
+    <h3>The most common form</h3>
+    <p>A student introduces a source, cites it correctly, and then writes one sentence that essentially restates what the source just said. That restatement is not reasoning. Reasoning explains what the evidence <em>means for your specific argument</em> and what conclusion the reader should draw.</p>
+  </div>
+
+  <h2>What Weak Analysis Sounds Like</h2>
+  <p>Watch for these patterns in your own writing:</p>
+  <ul style="padding-left:1.25rem; font-size:14.5px; margin-bottom:1rem;">
+    <li style="margin-bottom:0.5rem;">"This shows that social media is harmful." (restates the evidence, draws no conclusion)</li>
+    <li style="margin-bottom:0.5rem;">"This is important for many reasons." (vague, commits to nothing)</li>
+    <li style="margin-bottom:0.5rem;">"As you can see, this supports my argument." (tells the reader what to think without explaining why)</li>
+    <li style="margin-bottom:0.5rem;">"This proves my point." (asserts a conclusion without demonstrating it)</li>
+  </ul>
+
+  <hr>
+  <span class="tag tag-bad">&#10006; Evidence present, analysis weak</span>
+  <div class="example-block example-bad">
+    Viewing idealized images makes women feel worse about their bodies. Tiggemann and Anderberg found that women who viewed idealized Instagram images showed higher body dissatisfaction after viewing them, while women who viewed realistic images showed a decrease (2190). This shows that the type of image matters and that social media can be harmful to women's body image.
+    <div class="annotation">&#9888; The last sentence only restates what the evidence already said. It does not explain why this finding matters, what it means for the argument being made, or what the reader should conclude beyond what the study already concluded.</div>
+  </div>
+
+  <span class="tag tag-good">&#10003; Evidence with genuine reasoning</span>
+  <div class="example-block example-good">
+    Viewing idealized images makes women feel worse about their bodies. Tiggemann and Anderberg found that women who viewed idealized Instagram images showed higher body dissatisfaction after viewing them, while women who viewed realistic images showed a decrease (2190). What this means is that the harm is not coming from Instagram itself but from a specific category of content. A platform-wide screen time limit would not distinguish between a woman scrolling through filtered, heavily edited posts and one following accounts that post unedited photos of real bodies — but the research says those two experiences produce measurably different psychological outcomes. That distinction matters if the goal is actually to reduce harm rather than just to reduce time spent online.
+    <div class="annotation">&#10003; The reasoning goes beyond restating the finding. It draws a specific conclusion about what the evidence means for the policy debate, explains why the distinction matters, and gives the reader something to think about that the source alone did not provide.</div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">Ask yourself these questions after every piece of evidence <span class="accordion-arrow">&#9660;</span></button>
+    <div class="accordion-panel">
+      <ul class="checklist">
+        <li>So what? Why does this finding matter beyond what the source already said?</li>
+        <li>What does this mean for <em>my specific argument</em>, not just the topic in general?</li>
+        <li>What should the reader conclude from this evidence?</li>
+        <li>Does my reasoning add something the evidence alone could not provide?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: UNSUPPORTED CLAIMS -->
+<section class="page-content" id="page-3">
+  <div class="page-label">Section 3 of 5</div>
+  <div class="page-title">Unsupported Claims</div>
+  <p class="page-intro">An unsupported claim is an assertion you make in your paper that sounds like it should have evidence behind it but does not. In CER terms, you have a C but no E.</p>
+
+  <div class="callout callout-warning">
+    <h3>Why this is a problem</h3>
+    <p>In an argumentative research paper, your credibility depends on your sources. When you make a factual or statistical claim without citing a source, you are asking the reader to take your word for it. In academic writing, that is not enough — and it is also one of the clearest signs that a paragraph was generated by AI rather than written by a researcher who actually did the reading.</p>
+  </div>
+
+  <h2>Two Types of Unsupported Claims</h2>
+  <div class="step-row"><div class="step-dot">1</div><div><strong>Factual claims without a source.</strong> Any specific statistic, study result, or data point needs a citation. If you cannot find the source, you cannot use the claim.</div></div>
+  <div class="step-row"><div class="step-dot">2</div><div><strong>Sweeping generalizations presented as fact.</strong> Statements like "everyone knows," "it is obvious that," or "studies show" without an actual citation are unsupported claims even when they feel true.</div></div>
+
+  <hr>
+  <span class="tag tag-bad">&#10006; Unsupported claims</span>
+  <div class="example-block example-bad">
+    Social media use has skyrocketed among teenagers in recent years. Studies have shown that the majority of adolescents are on Instagram every day. It is well known that young women are the most affected demographic. Social media companies are aware of this problem but continue to prioritize profit over safety.
+    <div class="annotation">&#9888; Four sentences, zero citations. Every claim here either needs a source or needs to be cut. "Studies have shown" and "it is well known" are particularly problematic because they gesture toward evidence that is never actually provided.</div>
+  </div>
+
+  <span class="tag tag-good">&#10003; Claims supported with evidence</span>
+  <div class="example-block example-good">
+    Social media use among teenagers has grown sharply in the past decade. A 2024 Pew Research Center survey found that nearly half of U.S. teenagers reported being online almost constantly, roughly double the percentage from a decade earlier (Pearson 27). Instagram is especially popular with young adults aged 18 to 29, making it the platform most directly relevant to body image research among college-age women (Tiggemann and Anderberg 2184). The concentration of that demographic on a platform built around visual self-presentation is not incidental to the body image problem — it is part of how the problem was created.
+    <div class="annotation">&#10003; Each factual claim is paired with a specific source. The final sentence is the writer's own analytical reasoning, which does not need a citation because it is the writer's conclusion drawn from the cited evidence.</div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">How to find support for claims you want to make <span class="accordion-arrow">&#9660;</span></button>
+    <div class="accordion-panel">
+      <p style="margin-bottom:0.75rem;">If you have a claim in your draft that lacks a source, you have two options:</p>
+      <div class="step-row"><div class="step-dot">1</div><div><strong>Find a source from the EFSC library databases</strong> that supports it and add the citation. This is the preferred option.</div></div>
+      <div class="step-row"><div class="step-dot">2</div><div><strong>Cut or reframe the claim</strong> so it is your own analytical conclusion drawn from evidence you already have, rather than a standalone factual assertion.</div></div>
+      <p style="margin-top:0.5rem; font-size:13.5px; color:var(--text-muted);">Never keep an unsupported factual claim just because it seems true or because you remember reading it somewhere. If you cannot find the source, the claim does not belong in the paper.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: REVISION VS EDITING -->
+<section class="page-content" id="page-4">
+  <div class="page-label">Section 4 of 5</div>
+  <div class="page-title">Revision vs. Editing</div>
+  <p class="page-intro">Most students edit when they should be revising. Understanding the difference will change how you approach your draft feedback.</p>
+
+  <div class="compare-grid">
+    <div class="compare-box compare-bad">
+      <h4>Editing (surface level)</h4>
+      <ul>
+        <li>Fixing grammar and punctuation</li>
+        <li>Correcting spelling</li>
+        <li>Adjusting word choice</li>
+        <li>Formatting citations</li>
+        <li>Cleaning up sentence structure</li>
+      </ul>
+    </div>
+    <div class="compare-box compare-good">
+      <h4>Revision (deep level)</h4>
+      <ul>
+        <li>Strengthening or replacing a weak thesis</li>
+        <li>Adding reasoning where analysis is thin</li>
+        <li>Cutting or replacing unsupported claims</li>
+        <li>Reorganizing paragraphs for logic and flow</li>
+        <li>Adding or replacing sources that are not doing enough work</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-info" style="margin-top:1rem;">
+    <h3>Always revise before you edit</h3>
+    <p>If you edit first and then revise, you may end up throwing away perfectly polished sentences that needed to be cut anyway. Revision changes what your paper <em>says</em>. Editing changes how it <em>sounds</em>. Get the ideas right before you worry about how they sound.</p>
+  </div>
+
+  <h2>What Your Instructor's Comments Will Focus On</h2>
+  <p>The feedback you receive on your first full draft will be revision-focused, not editing-focused. That means your instructor will be pointing to:</p>
+  <ul class="checklist">
+    <li>Places where your thesis needs to make a stronger or clearer argument</li>
+    <li>Paragraphs where evidence is present but reasoning is underdeveloped</li>
+    <li>Claims that need a source</li>
+    <li>Dropped quotations or weak integrations</li>
+    <li>Structural issues where the order of ideas is not working</li>
+  </ul>
+
+  <div class="callout callout-gold" style="margin-top:1.25rem;">
+    <h3>A note on grammar</h3>
+    <p>Editing concerns like grammar and punctuation will not be the focus of instructor comments on the first draft. That does not mean they do not matter — it means you are expected to handle those yourself. Use your word processor's grammar tools, read your paper aloud, and visit the Writing Center if you need support. The draft submission is graded on completeness, not polish.</p>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">A simple revision process to follow <span class="accordion-arrow">&#9660;</span></button>
+    <div class="accordion-panel">
+      <div class="step-row"><div class="step-dot">1</div><div><strong>Read your thesis first.</strong> Does it make a specific, arguable claim? Does it have a "so what?" factor? If not, that is your first revision task.</div></div>
+      <div class="step-row"><div class="step-dot">2</div><div><strong>Read each topic sentence.</strong> Does each one connect back to your thesis and make a specific claim? Could someone read just your topic sentences and understand your argument?</div></div>
+      <div class="step-row"><div class="step-dot">3</div><div><strong>Apply the CER test to every paragraph.</strong> Can you identify your Claim, Evidence, and Reasoning? If any are missing or thin, that paragraph needs revision.</div></div>
+      <div class="step-row"><div class="step-dot">4</div><div><strong>Flag every factual claim.</strong> Does each one have a citation? If not, either find a source or cut the claim.</div></div>
+      <div class="step-row" style="margin-bottom:0;"><div class="step-dot">5</div><div><strong>Then edit.</strong> Once the ideas are solid, clean up the surface.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 5: DRAFT CHECKLIST -->
+<section class="page-content" id="page-5">
+  <div class="page-label">Section 5 of 5</div>
+  <div class="page-title">Draft Submission Checklist</div>
+  <p class="page-intro">Before you submit, go through this checklist. If you cannot check every box, your draft is not ready.</p>
+
+  <div class="callout callout-info">
+    <h3>How this draft is graded</h3>
+    <p>Your first full draft is worth <strong>10 points</strong> on a pass/fail basis. You receive full credit for submitting a complete, good-faith draft. You receive zero for submitting something incomplete. Your instructor's detailed comments on the draft are what will guide your revision — the grade itself is simply for showing up with real work done.</p>
+  </div>
+
+  <h2>Argument and Structure</h2>
+  <ul class="checklist">
+    <li>My paper has a clear thesis that makes a specific, arguable claim and has a "so what?" factor</li>
+    <li>Each body paragraph opens with a topic sentence that connects to my thesis</li>
+    <li>My introduction sets up the argument and ends with the thesis</li>
+    <li>My conclusion does more than restate the introduction — it reflects on the significance of the argument</li>
+  </ul>
+
+  <h2>Evidence and Analysis</h2>
+  <ul class="checklist">
+    <li>Every piece of evidence is introduced with a signal phrase</li>
+    <li>Every piece of evidence has reasoning after it that connects it to my specific claim</li>
+    <li>No paragraph opens or closes with a quotation</li>
+    <li>No factual claim is left without a citation</li>
+    <li>I have not patchwritten any paraphrases</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="checklist">
+    <li>I have used a minimum of five scholarly sources from the EFSC library databases</li>
+    <li>All five sources are both cited in-text AND visibly used in the body of the paper</li>
+    <li>Sources are not just listed on the Works Cited page — they appear as evidence in my paragraphs</li>
+    <li>My Works Cited page is formatted in MLA 9 and appears at the end of the paper</li>
+  </ul>
+
+  <h2>Formatting</h2>
+  <ul class="checklist">
+    <li>The paper is double-spaced in 12-point Times New Roman with one-inch margins</li>
+    <li>MLA header (name, instructor, course, date) appears on the first page</li>
+    <li>Pages are numbered</li>
+    <li>The paper meets the minimum length requirement for this assignment</li>
+  </ul>
+
+  <div class="callout callout-gold" style="margin-top:1.5rem;">
+    <h3>Before you upload</h3>
+    <p>Save your file as a Word document (.docx) or PDF. Title it with your last name and the assignment name, for example: <em>Smith_FirstDraft.docx</em>. Upload it to the Draft Submission dropbox in Canvas. Do not paste your paper into the text box — attach the file.</p>
+  </div>
+</section>
+
+<!-- Bottom Nav -->
+<div class="page-nav">
+  <button class="nav-btn secondary" id="prevBtn" onclick="navigate(-1)" disabled>&#8592; Previous</button>
+  <span class="page-indicator" id="pageIndicator">1 of 6</span>
+  <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next &#8594;</button>
+</div>
+
+<div class="lesson-footer">ENC 1101 · Composition I &nbsp;|&nbsp; Preparing Your First Full Draft &nbsp;|&nbsp; MLA 9 Edition</div>
+
+</div>
+<script>
+var current = 0, total = 6;
+function goToPage(idx) {
+  document.querySelectorAll('.page-content').forEach(function(p,i){ p.classList.toggle('active', i===idx); });
+  document.querySelectorAll('.tab-btn').forEach(function(t,i){ t.classList.toggle('active', i===idx); });
+  document.getElementById('progressFill').style.width = (((idx+1)/total)*100).toFixed(1)+'%';
+  document.getElementById('pageCounter').textContent = 'Page '+(idx+1)+' of '+total;
+  document.getElementById('pageIndicator').textContent = (idx+1)+' of '+total;
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('nextBtn').disabled = idx===total-1;
+  current = idx;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function navigate(dir){ goToPage(Math.max(0,Math.min(total-1,current+dir))); }
+function toggleAccordion(btn){
+  var panel = btn.nextElementSibling;
+  panel.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+goToPage(0);
+</script>
+</body>
+</html>
